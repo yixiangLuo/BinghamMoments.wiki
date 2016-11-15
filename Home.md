@@ -86,25 +86,9 @@ total number of 2D interpolation nodes along x(and y) axis, in calculating \<x1^
 
 grid size for 2D interpolation, in calculating Z, Z(x1^2) and Z(x2^2)
 
-> AreaSpacingHalf_Z
-
-half of AreaSpacing_Z, defined to avoid repeated calculations
-
-> AreaSpacingSquare_Z
-
-square of AreaSpacing_Z, defined to avoid repeated calculations
-
 > AreaSpacing_Q
 
 grid size for 2D interpolation, in calculating \<x1^2\>, \<x2^2\>, \<x1^2*x2^2\>, \<x1^4\> and \<x2^4\>
-
-> AreaSpacingHalf_Q
-
-half of AreaSpacing_Q, defined to avoid repeated calculations
-
-> AreaSpacingSquare_Q
-
-square of AreaSpacing_Q, defined to avoid repeated calculations
 
 > InterpNodesNumAxis_1D
 
@@ -118,13 +102,214 @@ grid size for 1D interpolation, in calculating the derivatives of g in case 2.2 
 
 > binghamDataSpace
 
-Data Fields
+Data Fields:
 
-* double\*\* binghamVal_Z:    A pointer, pointing to a heap memory which stores the values of Z on interpolation nodes as Divide\<b1\<0 and Divide\<b2\<0.
+* double\*\* binghamVal_Z
 
-> Divide
+A pointer, pointing to a heap memory which stores the values of Z on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
 
-the dividing number, which is denoted as d in the referenced paper
+* double\*\* dB1Bingham_Z
+
+A pointer, pointing to a heap memory which stores the values of dZ/db1 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB2Bingham_Z
+
+A pointer, pointing to a heap memory which stores the values of dZ/db2 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* binghamVal_Z_x12
+
+A pointer, pointing to a heap memory which stores the values of Z(x1^2) on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB1Bingham_Z_x12
+
+A pointer, pointing to a heap memory which stores the values of dZ(x1^2)/db1 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB2Bingham_Z_x12
+
+A pointer, pointing to a heap memory which stores the values of dZ(x1^2)/db2 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* binghamVal_Q_x14
+
+A pointer, pointing to a heap memory which stores the values of \<x1^4\> on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB1Bingham_Q_x14
+
+A pointer, pointing to a heap memory which stores the values of d\<x1^4\>/db1 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB2Bingham_Q_x14
+
+A pointer, pointing to a heap memory which stores the values of d\<x1^4\>/db2 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* binghamVal_Q_x12x22
+
+A pointer, pointing to a heap memory which stores the values of \<x1^2*x2^2\> on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB1Bingham_Q_x12x22
+
+A pointer, pointing to a heap memory which stores the values of d\<x1^2*x2^2\>/db1 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* dB2Bingham_Q_x12x22
+
+A pointer, pointing to a heap memory which stores the values of d\<x1^2*x2^2\>/db2 on interpolation nodes as Divide\<b1\<0, Divide\<b2\<0 and b3=0.
+
+* double\*\* finite1D_x0
+
+A pointer, pointing to a heap memory which stores the values of the derivatives of g(x2^0|b2,x1) on interpolation nodes as Divide\<b\<0. finite1D_x0[n][m] = d^{2n} g(x2^0|b_m,x1) / d x1^{2n} at x1=0.
+
+* double\*\* finite1D_x2
+
+A pointer, pointing to a heap memory which stores the values of the derivatives of g(x2^2|b2,x1) on interpolation nodes as Divide\<b\<0. finite1D_x0[n][m] = d^{2n} g(x2^2|b_m,x1) / d x1^{2n} at x1=0.
+
+* double\*\* finite1D_x4
+
+A pointer, pointing to a heap memory which stores the values of the derivatives of g(x4^0|b2,x1) on interpolation nodes as Divide\<b\<0. finite1D_x0[n][m] = d^{2n} g(x4^0|b_m,x1) / d x1^{2n} at x1=0.
+
+> binghamDataSpace
+
+Data Fields:
+
+* double Z
+
+value of Z
+
+* double Z_x12
+
+value of Z(x1^2)
+
+* double Z_x22
+
+value of Z(x2^2)
+
+* double Q_x12
+
+value of \<x1^2\>
+
+* double Q_x22
+
+value of \<x2^2\>
+
+* double Q_x12x22
+
+value of \<x1^2*x1^2\>
+
+* double Q_x14
+
+value of \<x1^4\>
+
+* double Q_x24
+
+value of \<x2^4\>
 
 ## Function Documentation
 
+> double hermiteInterpolate(
+
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; areaSpacing,	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x1, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x2, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y1, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y2, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f11, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f12, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f21, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f22, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f11dx, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f12dx, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f21dx, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f22dx, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f11dy, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f12dy, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f21dy, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; f22dy, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x, 	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y
+
+>)
+
+implement 2D interpolation. Receive the values of a function and its derivatives along both x and y axis at four vertexes of a grid [x1, x2]×[y1, y2], and return the interpolation value at point (x, y).
+
+Parameters:
+
+* areaSpacing
+
+the side length of the grid, whchi is equal to x2-x1=y2-y1.
+
+* x1
+
+the lower bound of the grid along x axis.
+
+* x2
+
+the up bound of the grid along x axis.
+
+* y1
+
+the lower bound of the grid along y axis.
+
+* y2
+
+the up bound of the grid along y axis.
+
+* f11
+
+function value at (x1, y1).
+
+* f12
+
+function value at (x2, y1).
+
+* f21
+
+function value at (x1, y2).
+
+* f22
+
+function value at (x2, y2).
+
+* f11dx
+
+derivative of the function along x at (x1, y1).
+
+* f12dx
+
+derivative of the function along x at (x1, y2).
+
+* f21dx
+
+derivative of the function along x at (x2, y1).
+
+* f22dx
+
+derivative of the function along x at (x2, y2).
+
+* f11dy
+
+derivative of the function along y at (x1, y1).
+
+* f12dy
+
+derivative of the function along y at (x1, y2).
+
+* f21dy
+
+derivative of the function along y at (x2, y1).
+
+* f22dy
+
+derivative of the function along y at (x2, y2).
+
+* x
+
+x component of the point on which the function value is desired. x1 <= x <= x2.
+
+* y
+
+y component of the point on which the function value is desired. y1 <= y <= y2.
+
+> double calcDerivative(
+
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x,	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; order,	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; finite1D
+
+> )
