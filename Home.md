@@ -204,7 +204,7 @@ value of \<x2^4\>
 
 > double hermiteInterpolate(
 
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; areaSpacing,	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; areaSpacing,		
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x1, 	
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x2, 	
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; y1, 	
@@ -331,8 +331,10 @@ the order of the derivative of g on x1.
 a pointer, pointing to a heap memory which stores the values of each order derivatives at each interpolation nodes. 
 
 > void sort(
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (*array)[3],
+
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (*array)[3],		
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; rowNum
+
 > )
 
 sort the first row of a n × 3 array in an increasing order. Corresponding elements in other rows move with the elements in the first row, making column vectors remain unchanged.
@@ -348,7 +350,9 @@ a pointer pointing to the array to be ordered.
 row number of the matrix.
 
 > void binghamDataFree(
+
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; binghamDataSpace* binghamDataPointer
+
 > )
 
 release the heap memory allocated for the data structure "binghamDataSpace".
@@ -364,8 +368,10 @@ a pointer pointing to the structure "binghamDataSpace".
 allocate heap memory for the data structure "binghamDataSpace" and read in the data from binghamData.bi
 
 > Moments bingham(
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b,
+
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b,	
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; binghamDataSpace* binghamDataPointer
+
 > )
 
 calculate the moments of Bingham distribution.
