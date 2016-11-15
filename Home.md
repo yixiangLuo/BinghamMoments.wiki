@@ -1,4 +1,4 @@
-# Introduction
+# [Introduction](#introduction)
 
 This library is a C port of the implementation of the method for computing the moment functions of Bingham distribution described in the referenced paper.
 
@@ -16,19 +16,19 @@ The calculation is done by piecewise rational approximation, where interpolation
 The library provides several features:
 * **Cross platform**. The source code can be compiled on Microsoft Visual Studio, GNU C Compiler (gcc), etc.
 
-# Reference
+# [Reference](#reference)
 
 (reference of the paper)
 
-# How to use
+# [How to use](#how-to-use)
 
-## compiling
+## [Compiling](#compiling)
 
 Save the files in a fresh subdirectory on your system. Type
 
 `gcc sample.c`
 
-## Sample code
+## [Sample code](#sample-code)
 
 	#include <stdlib.h>
 	#include <stdio.h>
@@ -64,11 +64,11 @@ Save the files in a fresh subdirectory on your system. Type
 		return 0;
 	}
 
-# Documentation
+# [Documentation](#documentation)
 
-## Data Structures
+## [Data Structures](#data-structures)
 
-### Constants
+### [Constants](#constants)
 
 > Divide
 
@@ -98,7 +98,7 @@ total number of 1D interpolation nodes, in calculating the derivatives of g in c
 
 grid size for 1D interpolation, in calculating the derivatives of g in case 2.2 in the referenced paper.
 
-### Structures
+### [Structures](#structures)
 
 > binghamDataSpace
 
@@ -200,7 +200,7 @@ value of \<x1^4\>
 
 value of \<x2^4\>
 
-## Function Documentation
+## [Function Documentation](#function-documentation)
 
 > double hermiteInterpolate(
 
