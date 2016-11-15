@@ -309,7 +309,74 @@ y component of the point on which the function value is desired. y1 <= y <= y2.
 > double calcDerivative(
 
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; x,	
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; order,	
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; finite1D
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; order,	
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double** &nbsp; finite1D
 
 > )
+
+1D interpolation function, for calculating the derivatives of g in case 2.2 in the referenced paper.
+
+Parameters:
+
+* x
+
+the desired point, which is equal to b2 in case 2.2 in the referenced paper.
+
+* order
+
+the order of the derivative of g on x1.
+
+* finite1D
+
+a pointer, pointing to a heap memory which stores the values of each order derivatives at each interpolation nodes. 
+
+> void sort(
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (*array)[3],
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; rowNum
+> )
+
+sort the first row of a n × 3 array in an increasing order. Corresponding elements in other rows move with the elements in the first row, making column vectors remain unchanged.
+
+Parameters:
+
+* (\*array)[3]
+
+a pointer pointing to the array to be ordered.
+
+* rowNum
+
+row number of the matrix.
+
+> void binghamDataFree(
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; binghamDataSpace* binghamDataPointer
+> )
+
+release the heap memory allocated for the data structure "binghamDataSpace".
+
+Parameters:
+
+* binghamDataPointer
+
+a pointer pointing to the structure "binghamDataSpace".
+
+> binghamDataSpace* initiateBingham()
+
+allocate heap memory for the data structure "binghamDataSpace" and read in the data from binghamData.bi
+
+> Moments bingham(
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; double* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; b,
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; binghamDataSpace* binghamDataPointer
+> )
+
+calculate the moments of Bingham distribution.
+
+Parameters:
+
+* b
+
+a array containing the three eigenvalues of matrix B, which is equal to vector b in the introduction.
+
+* binghamDataPointer
+
+a pointer pointing to the structure "binghamDataSpace".
+
