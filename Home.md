@@ -4,11 +4,11 @@ This library is a C port of the implementation of the method for computing the m
 
 The density function of the Bingham distribution is given by
 
-![the density function of the Bingham distribution](https://lh5.googleusercontent.com/5qj6TNwtccdSXggxYukn_yeTFHM5ekYLHEBHMWzqQZZVmtqJ0eo_wzgSgG9h5x4PBBqARTJMpzDC4mg=w1600-h678)
+![the density function of the Bingham distribution](https://lh3.googleusercontent.com/iV5BAMSpNHnf0-AIDridbPdIQhMjMa2-LU4gOP_iAF7zgikI9eg-iAE1CBAlWskIbW4vlQOz6zpHxnA=w1600-h740)
 
 This library provides a fast way to calculate its moment function
 
-![moment function](https://lh5.googleusercontent.com/g61e6p-De1asTPc_te9TxY7UlekwSBKbRD-JwF0rr3QNNz3bGI_pomjnLB306PUQtMIE9WmGv6g-0GQ=w1600-h678)
+![moment function](https://drive.google.com/file/d/0B2AvDdW31SbDallPSi1takNNRGs/view)
 
 up to 4th order.
 The calculation is done by piecewise rational approximation, where interpolation and Gaussian integrals are utilized. It is shown by numerical test that an accuracy of 5e−8 is attained remarkably faster than direct numerical quadrature.
