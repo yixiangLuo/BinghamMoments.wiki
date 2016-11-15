@@ -8,7 +8,7 @@ The density function of the Bingham distribution is given by
 
 This library provides a fast way to calculate its moment function
 
-![moment function](https://drive.google.com/file/d/0B2AvDdW31SbDallPSi1takNNRGs/view)
+![moment function](https://lh5.googleusercontent.com/WXjJs_aeY7Aa427ujrYiEF_uyzcXg3p3623rLNcXJmumnYkK-jRiE7HKsC4qzHw3ZxY-YZEZVr-YpO8=w1600-h740)
 
 up to 4th order.
 The calculation is done by piecewise rational approximation, where interpolation and Gaussian integrals are utilized. It is shown by numerical test that an accuracy of 5e−8 is attained remarkably faster than direct numerical quadrature.
