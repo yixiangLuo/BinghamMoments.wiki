@@ -164,7 +164,7 @@ A pointer, pointing to a heap memory which stores the values of the derivatives 
 
 A pointer, pointing to a heap memory which stores the values of the derivatives of g(x4^0|b2,x1) on interpolation nodes as Divide\<b\<0. finite1D_x0[n][m] = d^{2n} g(x4^0|b_m,x1) / d x1^{2n} at x1=0.
 
-> binghamDataSpace
+> Moments
 
 Data Fields:
 
