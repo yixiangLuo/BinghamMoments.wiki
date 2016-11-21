@@ -4,11 +4,11 @@ This library is a C port of the implementation of the method for computing the m
 
 The density function of the Bingham distribution is given by
 
-![the density function of the Bingham distribution](https://lh3.googleusercontent.com/iV5BAMSpNHnf0-AIDridbPdIQhMjMa2-LU4gOP_iAF7zgikI9eg-iAE1CBAlWskIbW4vlQOz6zpHxnA=w1600-h740)
+![the density function of the Bingham distribution](http://i1149.photobucket.com/albums/o595/yiwanjiangyou/densOrg_zps7g3u8lge.png?t=1479611442)
 
 This library provides a fast way to calculate its moment function
 
-![moment function](https://lh5.googleusercontent.com/WXjJs_aeY7Aa427ujrYiEF_uyzcXg3p3623rLNcXJmumnYkK-jRiE7HKsC4qzHw3ZxY-YZEZVr-YpO8=w1600-h740)
+![moment function](http://i1149.photobucket.com/albums/o595/yiwanjiangyou/moments_zpspkn9etgi.png?t=1479611376)
 
 up to 4th order.
 The calculation is done by piecewise rational approximation, where interpolation and Gaussian integrals are utilized. It is shown by numerical test that an accuracy of 5e−8 is attained remarkably faster than direct numerical quadrature.
@@ -26,7 +26,11 @@ The library provides several features:
 
 Save the files in a fresh subdirectory on your system. Type
 
-`gcc sample.c`
+`gcc -c bingham.c`
+
+`gcc -c sample.c`
+
+`gcc -o sample sample.o bingham.o`
 
 ## [Sample code](#sample-code)
 
