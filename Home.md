@@ -1,6 +1,6 @@
 # [Introduction](#introduction)
 
-This library is a C port of the implementation of the method for computing the moment functions of Bingham distribution described in the referenced paper.
+This library is a C port of the implementation of the method for computing the moment functions of Bingham distribution described in the paper [_A Fast Algorithm for the Moments of Bingham Distribution_](https://arxiv.org/abs/1612.01015).
 
 The density function of the Bingham distribution is given by
 
