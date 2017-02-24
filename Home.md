@@ -24,7 +24,11 @@ The library provides several features:
 
 ## [Compiling](#compiling)
 
-Save the files in a fresh subdirectory on your system. Type
+Save the files in a fresh subdirectory on your system. Use
+
+`make`
+
+or type
 
 `gcc -c bingham.c`
 
